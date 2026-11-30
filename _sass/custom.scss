@@ -5,8 +5,26 @@ $wf-shadow: #262b32;
 $wf-divider: rgba(#fff, 0.2);
 $wf-box: #3b5173;
 $wf-body-font: 'Inter', Arial, sans-serif;
-$wf-heading-font: $wf-body-font;
+$wf-heading-font: 'Squarebeat', Arial, sans-serif;
 $wf-ink: #17263f;
+
+@font-face {
+  font-family: 'Squarebeat';
+  src: url('/assets/fonts/SquareBeat-Regular.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+  size-adjust: 115%;
+}
+
+@font-face {
+  font-family: 'Squarebeat';
+  src: url('/assets/fonts/SquareBeat-Italic.otf') format('opentype');
+  font-weight: normal;
+  font-style: italic;
+  font-display: swap;
+  size-adjust: 115%;
+}
 
 @mixin wf-phone {
   @media (max-width: 959.98px) {
@@ -138,7 +156,7 @@ h1, h2, h3,
 .article__header h1,
 .article__content h1,
 .article__content h2 {
-  font-family: $wf-heading-font;
+  font-family: $wf-body-font;
   font-weight: 900;
   letter-spacing: 0.03em;
 }
@@ -285,8 +303,10 @@ h1, h2, h3,
 .header {
   .header__brand a {
     font-family: $wf-heading-font;
-    font-weight: 900;
+    font-weight: 400;
     letter-spacing: 0.03em;
+    -webkit-text-stroke: 0.12em #000;
+    paint-order: stroke fill;
   }
   .navigation__item a {
     font-family: $wf-body-font;
@@ -318,6 +338,7 @@ h1, h2, h3,
   letter-spacing: 0.03rem;
   line-height: 1.2;
   color: $wf-pale-text;
+  -webkit-text-stroke: 0;
   @include wf-phone {
     display: none;
   }
